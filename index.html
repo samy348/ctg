@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CTG · Visualisation du monitoring foetal</title>
+  <meta name="description" content="Prototype web de visualisation de signaux CTG/ERCF simulés.">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/src/app.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Prototype CTG / ERCF</p>
+        <h1>Visualisation du monitoring foetal</h1>
+        <p class="subtitle">Courbes du rythme cardiaque foetal et de l’activité utérine à partir d’un enregistrement simulé de 20 minutes.</p>
+      </div>
+      <span class="badge">Données simulées</span>
+    </header>
+
+    <section class="controls" aria-label="Commandes de simulation">
+      <button id="play-toggle" class="button primary" type="button">Lire la simulation</button>
+      <button id="replay" class="button" type="button">Rejouer</button>
+      <button id="new-simulation" class="button" type="button">Nouvelle simulation</button>
+      <button id="export-csv" class="button" type="button">Exporter CSV</button>
+    </section>
+
+    <section class="metrics" aria-label="Indicateurs techniques">
+      <article class="metric">
+        <span class="metric-label">FCF de base</span>
+        <strong id="metric-baseline">—</strong>
+        <span class="metric-unit">bpm</span>
+      </article>
+      <article class="metric">
+        <span class="metric-label">FCF min / max</span>
+        <strong id="metric-range">—</strong>
+        <span class="metric-unit">bpm</span>
+      </article>
+      <article class="metric">
+        <span class="metric-label">Activité utérine max</span>
+        <strong id="metric-toc">—</strong>
+        <span class="metric-unit">unités</span>
+      </article>
+      <article class="metric">
+        <span class="metric-label">Événements techniques</span>
+        <strong id="metric-events">—</strong>
+        <span class="metric-unit">acc. / déc.</span>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Rythme cardiaque foetal</h2>
+          <p>Fréquence cardiaque foetale en battements par minute</p>
+        </div>
+        <output id="latest-fhr" class="latest-value">—</output>
+      </div>
+      <svg id="chart-fhr" class="chart" role="img" aria-label="Courbe simulée de la fréquence cardiaque foetale"></svg>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Activité utérine</h2>
+          <p>Signal de type toco en unités arbitraires</p>
+        </div>
+        <output id="latest-toc" class="latest-value">—</output>
+      </div>
+      <svg id="chart-toc" class="chart" role="img" aria-label="Courbe simulée de l’activité utérine"></svg>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Événements techniques</h2>
+          <p>Accélérations et décélérations détectées par une règle simplifiée</p>
+        </div>
+      </div>
+      <ul id="events-list" class="events-list"></ul>
+    </section>
+
+    <p class="disclaimer"><strong>Prototype non clinique.</strong> Les données sont simulées. Les indicateurs et événements techniques ne constituent pas une interprétation médicale et ne doivent pas servir à une décision clinique.</p>
+  </main>
+</body>
+</html>
